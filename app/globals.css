@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0c090f;
+  --bg-deep: #110d16;
+  --bg-surface: #15101c;
+  --bg-card: #171220;
+  --bg-hover: #201828;
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-dim: rgba(255,255,255,0.10);
+  --text-primary: #ece8ef;
+  --text-secondary: #9a8eaa;
+  --text-muted: #5a4e6a;
+  --accent-red: #9d4f6a;
+  --accent-red-glow: rgba(157,79,106,0.3);
+  --accent-crimson: #bf7090;
+  --accent-purple: #7c4a8a;
+  --accent-slate: #3a2e50;
+  --accent-ice: #c0b0d0;
+  --gold: #c9a87c;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-void);
+  font-family: 'Noto Serif JP', serif;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* グレイン（ノイズ）テクスチャ — 控えめに */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 2px; }
+::selection { background: rgba(157,79,106,0.3); color: #fff; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.7s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.5s ease forwards; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #e8eaf0 0%, #a8b8d0 60%, #8892a4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* エレガントなアンダーライン */
+.elegant-underline {
+  position: relative;
+  display: inline-block;
+}
+.elegant-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-red) 25%, var(--accent-red) 75%, transparent);
+  border-radius: 1px;
+  opacity: 0.55;
+}
+
+.prose-novel {
+  font-family: 'Noto Serif JP', serif;
+  font-size: var(--prose-font-size, 18px);
+  line-height: 2.2;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+.prose-novel p { margin-bottom: 1.6em; text-indent: 1em; }
+
+/* アクセシビリティ：フォーカス表示 */
+:focus-visible {
+  outline: 2px solid rgba(157,79,106,0.65);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(157,79,106,0.65);
+  outline-offset: 2px;
+}
